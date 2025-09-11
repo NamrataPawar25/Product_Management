@@ -25,7 +25,7 @@ function createCategory(req, res) {
     name: req.body.name,
   };
   categories.push(newCat);
-  res.status(200).send({ msg: "category added successfully" });
+  res.status(200).json({ msg: "category added successfully" });
 }
 
 function deleteCategory(req, res) {
@@ -44,8 +44,6 @@ function deleteCategory(req, res) {
       success: false,
     });
   }
-
-  // Safe to delete
   categories.splice(index, 1);
   res.status(200).send({ msg: "Category deleted successfully", success: true });
 }
@@ -53,7 +51,7 @@ function deleteCategory(req, res) {
 function updateCategory(req, res) {
   console.log(req.params.ID);
   const ID = req.params.ID;
-  const index = categories.findIndex((b) => b.id == ID);
+  const index = categories.findIndex((c) => c.id == ID);
 
   if (index == -1) {
     res.status(400).send({ msg: "category not found", success: false });

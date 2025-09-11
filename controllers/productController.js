@@ -1,3 +1,4 @@
+const brands = require("../data/brands");
 const categories = require("../data/categories");
 const products = require("../data/products");
 
@@ -20,9 +21,12 @@ function getProductById(req, res) {
 
 function createProduct(req, res) {
   console.log(req.body);
-  cat = categories.find((c) => c.id == req.body.categoryID);
+  const cat = categories.find((c) => c.id == req.body.categoryID);
+  const br = brands.find((b) => b.id == req.body.brandID);
   if (!cat) {
-    res.status(400).send({ msg: "category not found" });
+    return res.status(400).send({ msg: "category not found" });
+  } else if (!br) {
+    return res.status(400).send({ msg: "Brand not found", success: false });
   } else {
     const newproducts = {
       id: Date.now(),
@@ -31,6 +35,7 @@ function createProduct(req, res) {
       price: req.body.price,
       stock: req.body.quantity,
       categoryID: cat.id,
+      brandID: br.id,
     };
     products.push(newproducts);
     res.status(200).send({ msg: "product created successfully" });
@@ -53,7 +58,7 @@ function deleteProduct(req, res) {
 function updateProduct(req, res) {
   console.log(req.params.ID);
   const ID = req.params.ID;
-  const index = products.findIndex((b) => b.id == ID);
+  const index = products.findIndex((p) => p.id == ID);
 
   if (index == -1) {
     res.status(400).send({ msg: "product not found", success: false });
