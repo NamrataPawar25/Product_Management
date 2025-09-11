@@ -32,13 +32,11 @@ function deleteCategory(req, res) {
   console.log(req.params.ID);
   const ID = parseInt(req.params.ID);
 
-  // Find category index
   const index = categories.findIndex((c) => c.id == ID);
   if (index === -1) {
     return res.status(400).send({ msg: "Category not found", success: false });
   }
 
-  // Check if any product belongs to this category
   const hasProducts = products.some((p) => p.categoryID == ID);
   if (hasProducts) {
     return res
