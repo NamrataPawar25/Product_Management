@@ -1,5 +1,5 @@
 const categories = require("../data/categories");
-const products = require("../data/products")
+const products = require("../data/products");
 
 const getAllCategories = (req, res) => {
   res.status(200).send({ categories: categories });
@@ -39,12 +39,10 @@ function deleteCategory(req, res) {
 
   const hasProducts = products.some((p) => p.categoryID == ID);
   if (hasProducts) {
-    return res
-      .status(400)
-      .send({
-        msg: "Category contains products, cannot delete",
-        success: false,
-      });
+    return res.status(400).send({
+      msg: "Category contains products, cannot delete",
+      success: false,
+    });
   }
 
   // Safe to delete

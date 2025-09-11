@@ -1,12 +1,11 @@
 const categories = require("../data/categories");
 const products = require("../data/products");
 
-const getAllProducts= (req,res)=>{
-    res.status(200).send({products:products})
+const getAllProducts = (req, res) => {
+  res.status(200).send({ products: products });
+};
 
-}
-
-function getProductById(req,res){
+function getProductById(req, res) {
   console.log(req.params.ID);
   const ID = req.params.ID;
   const index = products.findIndex((p) => p.id == ID);
@@ -19,26 +18,26 @@ function getProductById(req,res){
   }
 }
 
-function createProduct(req,res){
-    console.log(req.body);
-    cat= categories.find((c)=> c.id == req.body.categoryID)
-    if(!cat){
-        res.status(400).send({msg: "category not found"})
-    }else{
-    const newproducts={
-        id: Date.now(),
-        name: req.body.name,
-        description: req.body.description,
-        price: req.body.price,
-        stock: req.body.quantity,
-        categoryID: cat.id
-    }
-    products.push(newproducts)
-    res.status(200).send({msg:"product created successfully"})
-    }
+function createProduct(req, res) {
+  console.log(req.body);
+  cat = categories.find((c) => c.id == req.body.categoryID);
+  if (!cat) {
+    res.status(400).send({ msg: "category not found" });
+  } else {
+    const newproducts = {
+      id: Date.now(),
+      name: req.body.name,
+      description: req.body.description,
+      price: req.body.price,
+      stock: req.body.quantity,
+      categoryID: cat.id,
+    };
+    products.push(newproducts);
+    res.status(200).send({ msg: "product created successfully" });
+  }
 }
 
-function deleteProduct(req,res){
+function deleteProduct(req, res) {
   console.log(req.params.ID);
   const ID = req.params.ID;
   const index = products.findIndex((p) => p.id == ID);
@@ -46,12 +45,12 @@ function deleteProduct(req,res){
   if (index == -1) {
     res.status(400).send({ msg: "product not found", success: false });
   } else {
-    products.splice(index,1)
-    res.status(200).send({ msg: "product deleted successfully"});
+    products.splice(index, 1);
+    res.status(200).send({ msg: "product deleted successfully" });
   }
 }
 
-function updateProduct(req,res){
+function updateProduct(req, res) {
   console.log(req.params.ID);
   const ID = req.params.ID;
   const index = products.findIndex((b) => b.id == ID);
@@ -59,15 +58,15 @@ function updateProduct(req,res){
   if (index == -1) {
     res.status(400).send({ msg: "product not found", success: false });
   } else {
-    products[index].price= req.body.price || products[index].price
-    res.status(200).send({ msg: "product updated successfully"});
+    products[index].price = req.body.price || products[index].price;
+    res.status(200).send({ msg: "product updated successfully" });
   }
 }
 
-module.exports= {
-    getAllProducts,
-    getProductById,
-    createProduct,
-    deleteProduct,
-    updateProduct
-}
+module.exports = {
+  getAllProducts,
+  getProductById,
+  createProduct,
+  deleteProduct,
+  updateProduct,
+};
